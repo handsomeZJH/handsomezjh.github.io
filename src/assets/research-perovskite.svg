@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 80" fill="none">
+  <title>Ideal cubic ABX₃ perovskite unit cell</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .cell-fill { fill: #3a2946; }
+      .cell-edge { stroke: #b89bc2; }
+      .octahedron { fill: #52385e; stroke: #b993c3; }
+      .left-face { fill: #53375d; }
+      .upper-face { fill: #694773; }
+      .lower-face { fill: #80578c; }
+      .octahedron-edge { stroke: #be97ca; }
+      .b-site { stroke: #e0b5ea; }
+      #b stop:first-child { stop-color: #ddabeb; }
+      #b stop:last-child { stop-color: #a062b1; }
+    }
+  </style>
+  <defs>
+    <radialGradient id="a" cx=".32" cy=".28" r=".76">
+      <stop stop-color="#ece0f1"/>
+      <stop offset="1" stop-color="#b499c0"/>
+    </radialGradient>
+    <radialGradient id="b" cx=".32" cy=".28" r=".76">
+      <stop stop-color="#9e64ab"/>
+      <stop offset="1" stop-color="#660874"/>
+    </radialGradient>
+  </defs>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path class="cell-edge" d="M61 9v47h49M61 56 39 70" stroke="#a48aaf" stroke-width=".9" stroke-dasharray="2 2.5"/>
+    <path class="cell-fill" d="M39 23 61 9h49v47L88 70H39z" fill="#fdfaff" fill-opacity=".52"/>
+    <path class="cell-edge" d="M39 23 61 9h49v47L88 70H39Zm0 0h49l22-14M88 23v47" stroke="#a389ac" stroke-width="1.2"/>
+
+    <path class="octahedron" d="m74.5 16 24.5 23.5L74.5 63 50 39.5Z" fill="#e2d0eb" fill-opacity=".7" stroke="#ad84b7" stroke-width=".9"/>
+    <path class="left-face" d="m50 39.5 24.5-23.5-11 30.5Z" fill="#eee2f3"/>
+    <path class="upper-face" d="m74.5 16 24.5 23.5-35.5 7Z" fill="#e4d3ec"/>
+    <path class="lower-face" d="M99 39.5 74.5 63l-11-16.5Z" fill="#cfb5db" fill-opacity=".65"/>
+    <path class="octahedron-edge" d="M74.5 16 63.5 46.5 99 39.5M50 39.5l13.5 7L74.5 63" stroke="#a87bb2" stroke-width=".8"/>
+    <path class="octahedron-edge" d="M74.5 39.5V16m0 23.5H99M74.5 39.5l-11 7" stroke="#8f649d" stroke-width=".9"/>
+  </g>
+
+  <g fill="url(#a)" stroke="#926e9f" stroke-width=".7">
+    <circle cx="61" cy="56" r="4.65" opacity=".55"/>
+    <circle cx="61" cy="9" r="4.65"/>
+    <circle cx="110" cy="9" r="4.65"/>
+    <circle cx="110" cy="56" r="4.65"/>
+    <circle cx="39" cy="23" r="4.65"/>
+    <circle cx="88" cy="23" r="4.65"/>
+    <circle cx="88" cy="70" r="4.65"/>
+    <circle cx="39" cy="70" r="4.65"/>
+  </g>
+  <g fill="#bd9bc9" stroke="#92569d" stroke-width=".65">
+    <circle cx="85.5" cy="32.5" r="3.4"/>
+    <circle cx="74.5" cy="16" r="3.4"/>
+    <circle cx="99" cy="39.5" r="3.4"/>
+    <circle cx="74.5" cy="63" r="3.4"/>
+    <circle cx="50" cy="39.5" r="3.4"/>
+    <circle cx="63.5" cy="46.5" r="3.4"/>
+  </g>
+  <circle class="b-site" cx="74.5" cy="39.5" r="4.55" fill="url(#b)" stroke="#660874" stroke-width=".55"/>
+</svg>

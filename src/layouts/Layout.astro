@@ -1,0 +1,129 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource-variable/source-serif-4';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = profile.name, description = profile.description } = Astro.props;
+const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const publications = `${root}publications/`;
+const onPublications = Astro.url.pathname === publications;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline>
+      (() => {
+        const storageKey = 'jhzhang-theme';
+        const root = document.documentElement;
+
+        function restoreTheme() {
+          try {
+            root.dataset.theme = localStorage.getItem(storageKey) === 'dark' ? 'dark' : 'light';
+          } catch {
+            // The toggle still works on this page if browser storage is unavailable.
+          }
+        }
+
+        restoreTheme();
+        document.addEventListener('DOMContentLoaded', () => {
+          const toggle = document.querySelector('[data-theme-toggle]');
+          const themeColor = document.querySelector('meta[name="theme-color"]');
+          if (!toggle) return;
+
+          function syncThemeControl() {
+            const dark = root.dataset.theme === 'dark';
+            toggle.setAttribute('aria-pressed', String(dark));
+            toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+            themeColor?.setAttribute('content', getComputedStyle(root).getPropertyValue('--paper').trim());
+          }
+
+          toggle.addEventListener('click', () => {
+            const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            root.dataset.theme = theme;
+            try {
+              localStorage.setItem(storageKey, theme);
+            } catch {
+              // The active theme is already applied to the page.
+            }
+            syncThemeControl();
+          });
+          window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+              restoreTheme();
+              syncThemeControl();
+            }
+          });
+          window.addEventListener('storage', (event) => {
+            if (event.key === storageKey || event.key === null) {
+              restoreTheme();
+              syncThemeControl();
+            }
+          });
+          syncThemeControl();
+          toggle.hidden = false;
+        });
+      })();
+    </script>
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href={`${root}favicon.png`} />
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    <title>{profile.tabTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner container">
+        <a class="wordmark" href={root}>
+          <span class="site-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          {profile.name}
+        </a>
+        <div class="site-header-actions">
+          <nav aria-label="Main navigation">
+            <a href={`${root}#about`}>About</a>
+            <a href={`${root}#background`}>Education</a>
+            <a href={`${root}#research`}>Research</a>
+            <a href={publications} aria-current={onPublications ? 'page' : undefined}>Publications</a>
+            <a href={`${root}#honors`}>Honors</a>
+          </nav>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
+            <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" />
+            </svg>
+            <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <span class="footer-name">{profile.name} <span class="footer-email">(<a href={`mailto:${profile.email}`}>{profile.email}</a>)</span></span>
+          <span class="footer-affiliation">{profile.affiliation}</span>
+        </div>
+        <nav aria-label="Academic profile">
+          <a href={profile.scholar}>Google Scholar</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

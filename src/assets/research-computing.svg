@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 80" fill="none">
+  <title>Chip with a flat brain silhouette</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .pins { stroke: #b68fc0; }
+      .chip { fill: #392b43; stroke: #c39dce; }
+      .brain { fill: #795586; stroke: #caa5d5; }
+      .folds { stroke: #dcbde4; }
+    }
+  </style>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path class="pins" d="M61 14V8m13 6V8m13 6V8M61 66v6m13-6v6m13-6v6M46 26h-7m7 14h-7m7 14h-7m63-28h7m-7 14h7m-7 14h7" stroke="#ab84b5" stroke-width="1.5"/>
+    <rect class="chip" x="46" y="14" width="56" height="52" rx="8" fill="#fbf5fc" stroke="#a477ae" stroke-width="1.55"/>
+    <path class="brain" d="M57 35
+      C57 31 60 28 65 27 C68 23 74 23 78 25
+      C83 23 89 25 91 29 C95 31 97 35 95 39
+      C97 43 94 48 90 49 C88 52 85 53 82 53
+      L84 57 H79 L76 51 C74 50 73 49 72 48
+      C68 51 62 50 59 47 C54 46 52 42 54 38
+      C55 37 56 36 57 35Z" fill="#e2cce9" stroke="#a77eb2" stroke-width="1.05"/>
+    <path class="folds" d="M61 35c3.7-2.3 9.3-1.4 11.5 2.6
+      M76.5 30.5c4.6-1.4 8.7.3 10.7 3.6
+      M65.5 43.5c3.3-2.3 7.4-2.4 10.5-.8
+      M78 49.5c1.2-4.4 5.6-6.2 10-4.3" stroke="#ad84b8" stroke-width="1.15"/>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import type { Publication } from '../data/publications';
+
+interface Props {
+  paper: Publication;
+  showFigure?: boolean;
+}
+
+const { paper, showFigure = false } = Astro.props;
+const figure = showFigure ? paper.figure : undefined;
+const { title, authors, venue, year, doi, url, credit } = paper;
+const authorParts = authors.split(/(\|[^|]+\||[#*])/);
+const href = doi ? `https://doi.org/${doi}` : url ?? `https://scholar.google.com/scholar?q=${encodeURIComponent(title)}`;
+const linkLabel = doi ? 'DOI' : url ? 'Paper' : 'Scholar';
+---
+
+<li class:list={['paper', { 'paper-with-figure': figure }]} data-paper>
+  {figure && (
+    <div class="paper-figure">
+      <Image src={figure.src} alt={figure.alt} />
+    </div>
+  )}
+  <div class="paper-details">
+    <div class="paper-meta">
+      <time class="paper-year" datetime={String(year)}>{year}</time>
+      <span class="paper-venue">{venue}</span>
+    </div>
+    <div class="paper-copy">
+      <h3><a href={href}>{title}</a></h3>
+      <p class="paper-authors">
+        {authorParts.map((part) => {
+          if (part === '#' || part === '*') {
+            const label = part === '#' ? 'Equal contribution' : 'Corresponding author';
+            return <sup title={label} aria-label={label}>{part}</sup>;
+          }
+          return part.startsWith('|') ? <strong>{part.slice(1, -1)}</strong> : part;
+        })}
+      </p>
+      {credit && <p class="paper-credit">{credit}</p>}
+    </div>
+  </div>
+  <a class="paper-source" href={href} aria-label={`${linkLabel} for ${title}`}>{linkLabel}</a>
+</li>

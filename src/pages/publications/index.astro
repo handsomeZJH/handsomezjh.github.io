@@ -1,0 +1,88 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Paper from '../../components/Paper.astro';
+import { profile } from '../../data/profile';
+import { publications } from '../../data/publications';
+
+const years = [...new Set(publications.map((paper) => paper.year))].sort((first, second) => second - first);
+---
+
+<Layout title={`Publications · ${profile.name}`} description="Publications by Jiahe Zhang on semiconductor materials, radiation detection, and integrated optoelectronic devices.">
+  <div class="container archive">
+    <h1>Publications</h1>
+    <p class="archive-intro">Journal articles and conference papers. <a class="text-link" href={profile.scholar}>Google Scholar profile</a></p>
+    <form class="filterbar" data-publication-filter hidden>
+      <label>Find a publication
+        <input type="search" name="query" placeholder="Title, author, or venue" autocomplete="off" />
+      </label>
+      <label>Year
+        <select name="year">
+          <option value="">All years</option>
+          {years.map((year) => <option value={String(year)}>{year}</option>)}
+        </select>
+      </label>
+    </form>
+    <p class="filter-status" data-filter-status role="status"></p>
+    <p class="empty-state" data-empty hidden>No publications match these filters.</p>
+    {years.map((year) => (
+      <section class="year-group" data-year-group={year} aria-labelledby={`year-${year}`}>
+        <h2 id={`year-${year}`}>{year}</h2>
+        <ul class="paper-list">
+          {publications.filter((paper) => paper.year === year).map((paper) => <Paper paper={paper} />)}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Layout>
+
+<script>
+  function normalizeSearch(text: string) {
+    return text.normalize('NFKD')
+      .toLowerCase()
+      .replace(/\p{M}/gu, '')
+      .replace(/\p{Pd}/gu, '')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim();
+  }
+
+  const form = document.querySelector<HTMLFormElement>('[data-publication-filter]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+
+  if (form && status && empty) {
+    const query = form.elements.namedItem('query') as HTMLInputElement;
+    const year = form.elements.namedItem('year') as HTMLSelectElement;
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-year-group]'), (group) => ({
+      element: group,
+      papers: Array.from(group.querySelectorAll<HTMLElement>('[data-paper]'), (element) => ({
+        element,
+        text: normalizeSearch(element.textContent ?? ''),
+      })),
+    }));
+
+    function filterPapers() {
+      const terms = normalizeSearch(query.value).split(' ');
+      let matches = 0;
+      for (const group of groups) {
+        let groupMatches = 0;
+        for (const { element, text } of group.papers) {
+          const show = (!year.value || group.element.dataset.yearGroup === year.value)
+            && terms.every((term) => text.includes(term));
+          element.hidden = !show;
+          if (show) groupMatches += 1;
+        }
+        group.element.hidden = groupMatches === 0;
+        matches += groupMatches;
+      }
+      status!.textContent = `${matches} ${matches === 1 ? 'publication' : 'publications'}`;
+      empty!.hidden = matches > 0;
+    }
+
+    form.addEventListener('submit', (event) => event.preventDefault());
+    query.addEventListener('input', filterPapers);
+    year.addEventListener('change', filterPapers);
+    window.addEventListener('pageshow', filterPapers);
+    form.hidden = false;
+    filterPapers();
+  }
+</script>
